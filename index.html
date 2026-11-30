@@ -332,11 +332,67 @@
       .roster-list { max-height: 16rem; }
       .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    .masthead { position: relative; padding-top: clamp(4.75rem, 8vw, 6.25rem); }
+    .music-player {
+      position: absolute;
+      inset: 0.85rem 0 auto auto;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      max-width: 100%;
+      padding: 0.25rem 0.7rem 0.25rem 0.3rem;
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .music-toggle {
+      min-height: 2.25rem;
+      padding: 0.25rem 0.65rem;
+      border: 0;
+      border-radius: 1.5rem;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .music-toggle:hover { background: #dce8d4; }
+    .music-volume {
+      width: clamp(3.6rem, 15vw, 6rem);
+      margin: 0;
+      padding-block: 0.4rem;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .music-icon { color: var(--green); line-height: 1; }
+    .music-status {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      width: max-content;
+      max-width: min(17rem, 86vw);
+      padding: 0 0.35rem;
+      background: var(--surface);
+      border-radius: 0.25rem;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+    .music-status:empty { display: none; }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap masthead">
+
+      <div class="music-player" id="music-player" role="group" aria-label="背景音樂 Like The Wind（演奏版）" hidden>
+        <audio id="background-music" src="./like-the-wind.mp3" preload="none" loop></audio>
+        <button class="music-toggle" id="music-toggle" type="button">▶ 播放音樂</button>
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <input class="music-volume" id="music-volume" type="range" min="0" max="100" value="20" aria-label="背景音樂音量" aria-valuetext="20%">
+        <span class="music-status" id="music-status" role="status"></span>
+      </div>
       <h1>上石的日常，值得被好好記得</h1>
       <p>在每一段相遇裡，看見陪伴、成長與溫柔的光。</p>
     </div>
@@ -369,7 +425,7 @@
             <h3>「我會讓你體會進球的快樂」</h3>
             <p class="byline">嘉威 <time>2026-11-18</time></p>
             <div class="article-body">
-              <p>眾所皆知，他是上石國小最用心的金牌教練，總是帶領一屆一屆的學生從基本技巧、體能練起，最後登上舞台參加比賽，並且屢獲冠軍，是的，都是冠軍。
+              <p>眾所皆知，傳家老師是上石國小最用心的金牌教練，總是帶領一屆一屆的學生從基本技巧、體能練起，最後登上舞台參加比賽，並且屢獲冠軍，是的，都是冠軍。
 </p>
               <p>由於我自己也喜歡打籃球，參加過籃球隊，所以有一次我問了他，不擅長打球的孩子該怎麼辦，我心中期待聽到的是，他會如何嚴格要求訓練，如何用紀律來引發學生的極限。
 
@@ -381,16 +437,24 @@
 <p>因為，任何學習，讓孩子體會成功的快樂，就能培養孩子追求成功的勇敢！
 </p>
 <p>上石石尚人物－－
-「我會讓你體會進球的快樂」的金牌教練</p>
+「我會讓你體會進球的快樂」的金牌教練，傳家老師。</p>
             </div>
           </article>
 
           <article class="entry">
-            <h3>「敬請期待標題區」</h3>
-            <p class="byline">神秘上石人 <time>2026-11-12</time></p>
+            <h3>「走進孩子心裡面，帶著孩子踏出教室外面」</h3>
+　　　　　　　<p class="byline">嘉威 <time>2026-11-30</time></p>
             <div class="article-body">
-              <p>敬請期待</p>
-             
+              <p>在上石，有這麼一位老師。</p>
+              <p>她總是願意花費許多時間與心力，為孩子設計各式各樣的學習活動。從包水餃、手作體驗、攀樹，到各式教育場館的參訪，在她的班級裡，學習的場域從來不只是教室，學習的內容也不僅止於課本。</p>
+              <p>然而，這些活動並不單純只是帶著孩子走出教室、體驗新鮮事物而已。她的攀樹課程，真的帶孩子做完了一整套的體驗，參與了公益活動，最後一步步帶學生將整個學習歷程，逐步手作成一本小書。</p>
+              <p>和她聊天時，經常可以聽見她談起孩子的生活習慣、禮貌應對以及待人處事的態度。她總是很有耐心地讓孩子理解禮節的重要性，而教室外的各種場域，正是讓孩子實踐這些學習的最佳地點。</p>
+              <p>比起孩子記住了多少知識，她同樣在乎孩子能不能將所學帶進生活，成為一個懂得尊重他人、體貼他人，也能為自己負責的人。</p>
+              <p>除此之外，她的班級經營能力也相當令人佩服。</p>
+              <p>帶好一個班級，從來不是一件容易的事情。而她，總是能夠在原則與溫柔之間找到平衡。對孩子有所要求，卻也願意花時間理解孩子；重視班級的常規，也不忘照顧每一個孩子的感受。</p>
+              <p>更令人印象深刻的，是她對班上孩子的那份牽掛。</p>
+              <p>即便是請假的日子，她仍然心心念念著班上的學生，惦記著孩子們的學習與生活。明明是應該暫時放下工作、好好休息的時候，心裡卻還是留了一個位置給班上的孩子。</p>
+              <p>上石時尚人物－－「走進孩子心裡面，帶著孩子踏出教室外面」的＿＿老師。</p>
             </div>
           </article>
 
@@ -413,7 +477,113 @@
       </header>
       <div class="layout story-layout">
         <div class="entries story-grid" id="stories">
-          <!-- 【編輯區 2】複製一整段 article 到這一行下方，改標題、署名、日期（YYYY-MM-DD）和內文。每一段用一組 <p>…</p>，故事依檔案順序顯示。 -->
+          <!-- 【編輯區 2】複製一整段 article 到這一行下方，改標題、署名、日期（YYYY-MM-DD）和內文。每一段用一組 <p>…</p>，署名只留名字，頁面每次載入時會重新洗牌。 -->
+          <article class="entry story">
+            <h3>追光計劃，上石好棒</h3>
+            <p class="byline">追光者雅景</p>
+            <div class="article-body">
+              <p>謝謝敏滋老師🥰<br>
+                在上石服務，我覺得開心又榮幸，每天和認真、專業又溫暖的夥伴一起打拼，讓我覺得能當上石人真好。</p>
+              <p>也謝謝教師會發起「追光計畫」，讓大家在忙碌的日子裡，可以看看身邊的夥伴，也把平常放在心裡的感謝說出來。</p>
+              <p>接下來，我想把這道光傳給楊中域主任 @JadeYang ✨</p>
+              <p>中域跟我一樣，今年是「新手上工」😆<br>
+                教務處的事又多又細，她很快就上手，每件事都做得很用心。<br>
+                前一陣子，人事安排有些變動，課程、師資和臨時代課也要一起處理，中域帶著教務處，一件一件把事情安排妥當，讓學校還是能穩定運作，我衷心感謝。</p>
+              <p>另外，我最佩服的是中域的高EQ，她永遠都是笑笑的，默默處理、默默協助，偶爾還會說個意想不到的想法、笑點，和中域一起工作很自在、很愉快🥳</p>
+              <p>也祝她早日畢業，讓我們上石又多一位博士喔(peace)</p>
+            </div>
+          </article>
+
+          <article class="entry story">
+            <h3>追光計劃，上石好棒</h3>
+            <p class="byline">追光者敏茲</p>
+            <div class="article-body">
+              <p>感謝令人敬佩的"十冠"金牌教練。<br>
+                感謝教師會透過具體、有感的行動來凝聚共識並提升校園氛圍。<br>
+                @莊雅景 校長形塑信任、開放、合作與支持創新的校園文化，讓溫暖良善的光，醞釀出美好的能量，讓上石更加絢麗光采。</p>
+            </div>
+          </article>
+
+          <article class="entry story">
+            <h3>追光計劃，上石好棒</h3>
+            <p class="byline">追光者傳家</p>
+            <div class="article-body">
+              <p>現在我準備要來交棒了！</p>
+              <p>追光計畫｜在上石，我看見一道光✨️</p>
+              <p>我要將這一棒交棒給敏滋老師</p>
+              <p>還記得二十年前我剛進上石的時候，幾乎每一年都會遇到超額問題，身為天字第一號的我，只要有超額就一定會跟我有關。</p>
+              <p>或許我真的跟上石很有緣份，即便每年都超額，但我依舊留在上石，所以我也因此獲得了「九命怪貓」的稱號。</p>
+              <p>不過就在2013那一年，雖然大家很努力地想幫我留在上石，但依舊逃不過超額的命運，我真的被超額了，而且也到新學校辦好報到手續了。就連我自己都覺得事情就是這樣了，但只有敏滋老師堅定地認為我一定會留下來，絕不會離開上石。</p>
+              <p>她在我最沮喪的時候給了我許多的鼓勵及打氣，讓我煩躁不安的心漸漸地平靜下來。</p>
+              <p>沒想到奇蹟竟然出現了，當年的七月分突然提高教師編制，上石可以少超額一位老師，因此我又可以繼續留在上石。</p>
+              <p>這是我第一次見到了奇蹟之光！</p>
+              <p>幾年後有幸跟敏滋老師一起合作，一起帶孩子去參加普及化籃球比賽。當時因為學校的籃球場在施工，不論是一樓或二樓的籃球場都不能使用，我們只能使用活動中心兩個簡易的籃球架來做練習（現在已經撤除了）。</p>
+              <p>雖然場地限制了我們，但卻限制不了我們贏得比賽的決心，即便只有兩個簡易籃架，我們依舊認真的練習。</p>
+              <p>決賽當天，在距離決賽場地（大鵬國小）只有十分鐘車程的遊覽車上，敏滋老師為孩子們施了一場魔法。</p>
+              <p>她是這樣說的：「閉上你的眼睛，感受一下前面有一道光芒，看一看它是什麼顏色。是銅色嗎？看起來不是。是銀色嗎？看起來有點像，但仔細一看似乎也不是。是金色嗎？對，就是這道光！現在伸出你的手，把這道光緊緊地握在手上，不要讓它跑掉。現在你手中握的是虛擬的金牌，今天就讓我們把這虛擬的金牌變成實體的金牌帶回去！」</p>
+              <p>就是這道光開啟了八連霸的序幕，從隔年開始在前往決賽場地的那十分鐘車程上，我都會把這道光傳送給學生，讓學生將這虛擬的光芒變成實體的金牌。我相信故事還沒有結束，我會繼續將這道光傳送下去。</p>
+              <p>感謝上石追光計畫，讓我有機會將這道光的故事分享給大家，而在知道追光計畫的時候，我心中交棒的人選就是敏滋老師。謝謝敏滋老師，讓我看到上石的美好，也讓我學習到許多的事情。最後我要把您曾經送給我的一句話回送給您：「一切都是最好的安排！」</p>
+              <p>@江敏滋</p>
+            </div>
+          </article>
+
+          <article class="entry story">
+            <h3>追光計劃，上石好棒</h3>
+            <p class="byline">追光者靖媚</p>
+            <div class="article-body">
+              <p>@百瑩<br>
+                謝謝上石-百瑩老師<br>
+                百瑩老師的動作和效率一直是讓我深深佩服與望塵莫及的。不管百瑩老師擔任哪一項職位，處理哪一項業務，總能做到提早布局，完美落幕，超讚的。</p>
+              <p>其實在輔導學生方面，學校的每一位老師都付出許多，尤其第一線的導師，因為有大家跟家長建立了緊密良好的關係，才讓許多輔導工作得以順利進行。</p>
+              <p>追光計畫｜在上石，我看見一道光✨️<br>
+                很開心的接棒後，我要將這一棒轉給傳家老師<br>
+                傳家老師是我們上石的金牌教練，在學校推動籃球運動不遺餘力，除了競爭激烈的班際競賽、親師生同樂的西瓜杯，今年更在普及化籃球賽創下8連霸的紀錄，而且相信這個紀錄會一直連續下去。<br>
+                此外他也是上石國小不可或缺的攝影大師。在學校大大小小的活動中，總可以看見傳家老師帶著相機，為大家留下美麗的影像。一直以來在辦理各項活動時，也常會拜託傳家老師擔任攝影師幫忙拍照，而傳家老師也總是一口答應，為活動留下珍貴的影像，保留美好的紀錄，衷心感謝傳家老師。<br>
+                @zerox peng</p>
+            </div>
+          </article>
+
+          <article class="entry story">
+            <h3>追光計劃，上石好棒</h3>
+            <p class="byline">追光者百瑩</p>
+            <div class="article-body">
+              <p>🙏謝謝上石一嘉禧老師 @王嘉禧</p>
+              <p>舞蹈校隊真的不是我的功勞，這裡面協助的主任以及每一位志工群等等才是真正的居功厥偉。我只是跑龍套，萬分慚愧。</p>
+              <p>追光計畫｜在上石，我看見一道光✨️<br>
+                接下這棒追光任務，我要把這道光獻給我們最強的神隊友-@蘇靖媚</p>
+              <p>✨每當學務處突然空空如也，剩下我一人時，我總是滿心徬徨。<br>
+                尤其是遇上晴天霹靂，令人措手不及的突發狀況時，您總是二話不說、第一時間挺身而出。謝謝您總是用滿滿的耐心與溫暖，陪著我們一起化解學生與輔導上的種種難題，成為我們最堅實的後盾。正因為有您的無私付出與陪伴，我們才能一路走得如此踏實，讓上石更加璀璨，自信地奔向三十週年！這份恩情與支持我們銘記在心，衷心感謝您！@蘇靖媚</p>
+            </div>
+          </article>
+
+          <article class="entry story">
+            <h3>追光計劃，上石好棒</h3>
+            <p class="byline">追光者嘉禧</p>
+            <div class="article-body">
+              <p>🙏謝謝上石郭富城--壽星 @張明富<br>
+                從畢業分發到上石,最開心的是有一群志同道合,一起開心工作的好夥伴,熱血的氣氛是會感染的~大家的付出真的讓每個上石人感到驕傲!</p>
+              <p>追光計畫｜在上石，我看見一道光✨️</p>
+              <p>接下這棒追光任務，我要把這道光獻給我們最強的神隊友—— @百瑩 ！✨<br>
+                身為「老上石人，心在上石」的最佳代言人，百瑩老師不管在級任帶班還是行政崗位上，都強到像開外掛！<br>
+                🌟更讓人佩服的是她超強的戰鬥力，不管擔任資訊組或現在的訓育組,總是面面俱到親力親為,帶領舞蹈校隊連續兩年勇奪市賽、全國賽雙料「特優」,全市美術比賽更是獲獎無數🏆！<br>
+                謝謝百瑩老師一直用滿滿的能量照亮學校跟孩子，有妳當同事真的超幸福!! 棒子到 @百瑩 手上囉!!</p>
+            </div>
+          </article>
+
+          <article class="entry story">
+            <h3>追光計劃，上石好棒</h3>
+            <p class="byline">追光者明富</p>
+            <div class="article-body">
+              <p>🙏謝謝上石一姊騏璟師的@<br>
+                身為老上石人總有許多不為人知的八卦故事，在此千言萬語也訴不盡，有機會把茶言歡分享過往。<br>
+                在上石最值得驕傲的事，是有一群不管是行政、導師或科任在崗位上默默付出的夥伴。雖然多數個性沈默沒有聲音，但總是用最實際的行動來支持學校，才能一點一滴累積出多年來建立在家長心目中的好感度和成績。這些夥伴都值得被@。因為，遊戲規則只能tag一位，</p>
+              <p>追光計畫｜在上石，我看見一道光✨️</p>
+              <p>我就@王嘉禧，她能力出眾是眾所皆知，除了教育學子成績優異外，個人育女成就更是斐然。<br>
+                有她的地方總是歡樂不斷、驚喜連連。在現今悶悶的教育現場，她總能讓人轉換心情是一位很好的心靈導師。<br>
+                我把棒子@王嘉禧</p>
+            </div>
+          </article>
+
           <article class="entry story">
             <h3>追光計劃，上石好棒</h3>
             <p class="byline">追光者靖宜 <time>2026-11-18</time></p>
@@ -645,18 +815,18 @@
               <li class="person"><label><input type="checkbox" disabled> 林錦麟</label></li>
               <li class="person"><label><input type="checkbox" disabled> 楊瑞蘭</label></li>
               <li class="person"><label><input type="checkbox" disabled checked> 欣蕙</label></li>
-              <li class="person"><label><input type="checkbox" disabled> 江敏滋</label></li>
+              <li class="person"><label><input type="checkbox" disabled checked> 江敏滋</label></li>
               <li class="person"><label><input type="checkbox" disabled> 洪美美</label></li>
               <li class="person"><label><input type="checkbox" disabled checked> 游瑟枚</label></li>
               <li class="person"><label><input type="checkbox" disabled checked> 炎鈴 Anne</label></li>
-              <li class="person"><label><input type="checkbox" disabled> 王嘉禧</label></li>
+              <li class="person"><label><input type="checkbox" disabled checked> 王嘉禧</label></li>
               <li class="person"><label><input type="checkbox" disabled> 嘉威</label></li>
               <li class="person"><label><input type="checkbox" disabled> 王書漢</label></li>
               <li class="person"><label><input type="checkbox" disabled> 王翠津</label></li>
               <li class="person"><label><input type="checkbox" disabled checked> 王郁文</label></li>
               <li class="person"><label><input type="checkbox" disabled> 王麗君</label></li>
               <li class="person"><label><input type="checkbox" disabled checked> 璟</label></li>
-              <li class="person"><label><input type="checkbox" disabled> 百瑩</label></li>
+              <li class="person"><label><input type="checkbox" disabled checked> 百瑩</label></li>
               <li class="person"><label><input type="checkbox" disabled> 秀芳</label></li>
               <li class="person"><label><input type="checkbox" disabled> 秭訢 Juliet</label></li>
               <li class="person"><label><input type="checkbox" disabled> 筱晴</label></li>
@@ -664,8 +834,8 @@
               <li class="person"><label><input type="checkbox" disabled> 美珍(Maggie Wang)</label></li>
               <li class="person"><label><input type="checkbox" disabled checked> 舜蓉</label></li>
               <li class="person"><label><input type="checkbox" disabled> 芬婷</label></li>
-              <li class="person"><label><input type="checkbox" disabled> 莊雅景</label></li>
-              <li class="person"><label><input type="checkbox" disabled> 蘇靖媚</label></li>
+              <li class="person"><label><input type="checkbox" disabled checked> 莊雅景</label></li>
+              <li class="person"><label><input type="checkbox" disabled checked> 蘇靖媚</label></li>
               <li class="person"><label><input type="checkbox" disabled checked> pinksayun</label></li>
               <li class="person"><label><input type="checkbox" disabled> 軒～</label></li>
               <li class="person"><label><input type="checkbox" disabled> 陳富美</label></li>
@@ -705,7 +875,7 @@
               <li class="person"><label><input type="checkbox" disabled> Yaping</label></li>
               <li class="person"><label><input type="checkbox" disabled> Yen Ning</label></li>
               <li class="person"><label><input type="checkbox" disabled> Yuchu Chang</label></li>
-              <li class="person"><label><input type="checkbox" disabled> zerox peng</label></li>
+              <li class="person"><label><input type="checkbox" disabled checked> zerox peng</label></li>
               <li class="person"><label><input type="checkbox" disabled> Zora wu</label></li>
               <li class="person"><label><input type="checkbox" disabled> 俊仔</label></li>
               <li class="person"><label><input type="checkbox" disabled> Bella 香君</label></li>
@@ -729,6 +899,93 @@
   </dialog>
 
   <script>
+
+    const musicPlayer = document.getElementById("music-player");
+    const music = document.getElementById("background-music");
+    const musicToggle = document.getElementById("music-toggle");
+    const musicVolume = document.getElementById("music-volume");
+    const musicStatus = document.getElementById("music-status");
+    let musicContext;
+    let musicGain;
+    const musicAutoplay = new AbortController();
+
+    function applyMusicVolume() {
+      const volume = Number(musicVolume.value) / 100;
+      musicVolume.setAttribute("aria-valuetext", musicVolume.value + "%");
+      music.muted = volume === 0;
+      if (musicGain) {
+        musicGain.gain.value = volume;
+      } else {
+        music.volume = volume;
+      }
+    }
+
+    function updateMusicButton() {
+      musicToggle.textContent = music.paused ? "▶ 播放音樂" : "Ⅱ 暫停音樂";
+    }
+
+    musicVolume.addEventListener("input", applyMusicVolume);
+    music.addEventListener("play", updateMusicButton);
+    music.addEventListener("pause", updateMusicButton);
+    music.addEventListener("error", () => {
+      musicStatus.textContent = "無法載入音樂檔";
+      updateMusicButton();
+    });
+
+    async function startMusic() {
+      musicAutoplay.abort();
+
+      musicStatus.textContent = "";
+      try {
+        // Some mobile browsers ignore media-element volume. Use a gain node on the hosted site.
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const volume = Number(musicVolume.value) / 100;
+        if (!musicGain && Math.abs(music.volume - volume) > 0.001
+            && AudioContextClass && /^https?:$/.test(location.protocol)) {
+          musicContext = new AudioContextClass();
+          musicGain = musicContext.createGain();
+          musicContext.createMediaElementSource(music).connect(musicGain);
+          musicGain.connect(musicContext.destination);
+        }
+        applyMusicVolume();
+        const resume = musicContext?.resume();
+        await Promise.all([music.play(), resume]);
+      } catch (error) {
+        if (error.name !== "AbortError") musicStatus.textContent = "音樂無法播放";
+        updateMusicButton();
+      }
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (music.paused) {
+        startMusic();
+      } else {
+        music.pause();
+      }
+    });
+
+    function startMusicOnInteraction(event) {
+      if (!event.isTrusted || musicToggle.contains(event.target)) return;
+      if (event.type === "keydown" && ["Escape", "Tab", "Shift", "Control", "Alt", "Meta"].includes(event.key)) return;
+      startMusic();
+    }
+
+    async function tryMusicAutoplay() {
+      try {
+        await music.play();
+      } catch (error) {
+        if (musicAutoplay.signal.aborted || error.name !== "NotAllowedError") return;
+        musicStatus.textContent = "點一下頁面即可播放";
+        const options = { signal: musicAutoplay.signal };
+        document.addEventListener("click", startMusicOnInteraction, options);
+        document.addEventListener("keydown", startMusicOnInteraction, options);
+      }
+    }
+
+    applyMusicVolume();
+    musicPlayer.hidden = false;
+    tryMusicAutoplay();
+
     const tabList = document.querySelector('[role="tablist"]');
     const tabs = [...tabList.querySelectorAll('[role="tab"]')];
 
@@ -870,6 +1127,14 @@
         "已完成 " + completedCount + "／" + checkboxes.length + " 位";
       document.getElementById("roster-progress").hidden = false;
     }
+
+    const storyList = document.getElementById("stories");
+    const stories = [...storyList.querySelectorAll(":scope > article")];
+    for (let index = stories.length - 1; index > 0; index--) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [stories[index], stories[swapIndex]] = [stories[swapIndex], stories[index]];
+    }
+    storyList.prepend(...stories);
 
     selectTab(tabs[0]);
     tabList.hidden = false;
