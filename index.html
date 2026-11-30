@@ -380,9 +380,80 @@
       font-size: 0.8rem;
     }
     .music-status:empty { display: none; }
+
+    html:has(.site-entrance[open]) { overflow: hidden; }
+    body:has(> .site-entrance[open]) > :is(.site-header, main) { visibility: hidden; }
+    .site-entrance {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: #25392f;
+    }
+    .site-entrance[open] { display: flex; }
+    .entrance-button {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 100%;
+      padding: max(2.25rem, env(safe-area-inset-top)) clamp(1rem, 8vw, 7rem)
+        max(2.25rem, env(safe-area-inset-bottom));
+      border: 0;
+      background:
+        radial-gradient(ellipse at 74% 18%, #8e8354 0%, transparent 48%),
+        radial-gradient(ellipse at 20% 95%, #526a53 0%, transparent 55%),
+        #25392f;
+      color: #fff8e8;
+      cursor: pointer;
+    }
+    .entrance-button::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: clamp(0.7rem, 3.2vw, 2.8rem);
+      border: 1px solid #e6cc9278;
+      pointer-events: none;
+    }
+    .entrance-button:focus-visible { outline: 2px solid #f5d897; outline-offset: -5px; }
+    .entrance-copy { display: grid; justify-items: center; gap: clamp(0.5rem, 4vmin, 2rem); }
+    .entrance-title {
+      font: 700 clamp(2.3rem, 10.5vw, 8rem)/1.22 var(--serif);
+      letter-spacing: 0.065em;
+      text-shadow: 0 0.15em 0.5em #17271b70;
+    }
+    .entrance-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6em;
+      padding: 0.55em 1.05em;
+      border: 1px solid #f0d397;
+      border-radius: 99rem;
+      background: #283c31;
+      color: #fff6dd;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      transition: background-color 160ms, color 160ms;
+    }
+    .entrance-button:hover .entrance-action,
+    .entrance-button:focus-visible .entrance-action { background: #f0d397; color: #24362c; }
+    @media (prefers-reduced-motion: reduce) { .entrance-action { transition: none; } }
   </style>
 </head>
 <body>
+  <dialog class="site-entrance" id="site-entrance" aria-labelledby="entrance-title">
+    <button class="entrance-button" id="enter-site" type="button" autofocus>
+      <span class="entrance-copy">
+        <span class="entrance-title" id="entrance-title">上石．日常</span>
+        <span class="entrance-action">進入網站並播放音樂 <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+  </dialog>
   <header class="site-header">
     <div class="wrap masthead">
 
@@ -907,7 +978,6 @@
     const musicStatus = document.getElementById("music-status");
     let musicContext;
     let musicGain;
-    const musicAutoplay = new AbortController();
 
     function applyMusicVolume() {
       const volume = Number(musicVolume.value) / 100;
@@ -933,7 +1003,6 @@
     });
 
     async function startMusic() {
-      musicAutoplay.abort();
 
       musicStatus.textContent = "";
       try {
@@ -964,27 +1033,8 @@
       }
     });
 
-    function startMusicOnInteraction(event) {
-      if (!event.isTrusted || musicToggle.contains(event.target)) return;
-      if (event.type === "keydown" && ["Escape", "Tab", "Shift", "Control", "Alt", "Meta"].includes(event.key)) return;
-      startMusic();
-    }
-
-    async function tryMusicAutoplay() {
-      try {
-        await music.play();
-      } catch (error) {
-        if (musicAutoplay.signal.aborted || error.name !== "NotAllowedError") return;
-        musicStatus.textContent = "點一下頁面即可播放";
-        const options = { signal: musicAutoplay.signal };
-        document.addEventListener("click", startMusicOnInteraction, options);
-        document.addEventListener("keydown", startMusicOnInteraction, options);
-      }
-    }
-
     applyMusicVolume();
     musicPlayer.hidden = false;
-    tryMusicAutoplay();
 
     const tabList = document.querySelector('[role="tablist"]');
     const tabs = [...tabList.querySelectorAll('[role="tab"]')];
@@ -1138,6 +1188,18 @@
 
     selectTab(tabs[0]);
     tabList.hidden = false;
+
+    const entrance = document.getElementById("site-entrance");
+    const enterSite = document.getElementById("enter-site");
+    enterSite.addEventListener("click", () => {
+      startMusic();
+      entrance.close();
+      const heading = document.querySelector(".masthead h1");
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    });
+    entrance.addEventListener("cancel", event => event.preventDefault());
+    if (typeof entrance.showModal === "function") entrance.showModal();
   </script>
 </body>
 </html>
